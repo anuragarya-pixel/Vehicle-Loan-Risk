@@ -1,0 +1,14 @@
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.17.0
+scikit-learn==1.8.0
+xgboost-cpu==3.4.1 ; sys_platform == "linux" and platform_machine == "x86_64"
+xgboost==3.4.1 ; sys_platform != "linux" or platform_machine != "x86_64"
+lightgbm==4.7.0
+catboost==1.2.10
+plotly==7.2.0
+streamlit==1.68.0
+reportlab==4.4.10
+pydantic==2.13.4
+fastapi==0.141.1
+uvicorn==0.52.1

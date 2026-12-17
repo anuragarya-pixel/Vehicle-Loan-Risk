@@ -1,0 +1,50 @@
+{
+  "default": "LightGBM",
+  "validation_brier": {
+    "Logistic": 0.15387001195115532,
+    "XGBoost": 0.1523931679904783,
+    "LightGBM": 0.1523111223786495,
+    "CatBoost": 0.1524728664235045
+  },
+  "calibration": {
+    "Logistic": [
+      0.9059283712648739,
+      -0.2793940652016322
+    ],
+    "XGBoost": [
+      0.8803060090364759,
+      -0.3107060855864157
+    ],
+    "LightGBM": [
+      0.9708791661395846,
+      -0.20260126373220055
+    ],
+    "CatBoost": [
+      0.9683488361723529,
+      -0.20629125066026352
+    ]
+  },
+  "columns": [
+    "amount",
+    "cost",
+    "ltv",
+    "bureau",
+    "accounts",
+    "active",
+    "overdue",
+    "balance",
+    "emi",
+    "recent",
+    "late",
+    "inquiries",
+    "months",
+    "no_history",
+    "unscored",
+    "active_share",
+    "overdue_share",
+    "disbursed_share",
+    "debt_multiple"
+  ],
+  "sha256": "f515a34e7f72446b520b128f4ccfab7cf7761860b44e789765eb640a4e6383d6",
+  "seed": 42
+}

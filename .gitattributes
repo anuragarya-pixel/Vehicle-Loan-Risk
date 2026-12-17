@@ -1,0 +1,6 @@
+*.ubj binary
+*.cbm binary
+*.png binary
+*.pdf binary
+*.csv text eol=lf
+*.txt text eol=lf

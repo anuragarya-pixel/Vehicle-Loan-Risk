@@ -1,0 +1,143 @@
+{
+  "Established": {
+    "inputs": {
+      "amount": 48000,
+      "cost": 80000,
+      "ltv": 62.0,
+      "bureau": 790,
+      "accounts": 6,
+      "active": 2,
+      "overdue": 0,
+      "balance": 65000,
+      "emi": 2800,
+      "recent": 0,
+      "late": 0,
+      "inquiries": 0,
+      "months": 72
+    },
+    "output": {
+      "model": "LightGBM",
+      "first_emi_miss_probability": 0.07248294801067925,
+      "demo_score": 810,
+      "threshold_pct": 25,
+      "queue": "Standard",
+      "base_log_odds": -1.5509806452376145,
+      "shap_log_odds": {
+        "Amount disbursed": -0.11236733986125716,
+        "Vehicle cost": -0.020974102768737297,
+        "Reported LTV": -0.2882653035384136,
+        "Bureau score": -0.4728210553731499,
+        "Primary accounts": -0.08719017257359588,
+        "Active accounts": 0.006102398868345198,
+        "Overdue accounts": -0.0013707119606599571,
+        "Balance": 0.11508329253300811,
+        "Existing EMI": 0.028349705302840766,
+        "New accounts": 0.00028018090287305013,
+        "Recent delinquencies": -0.01629845370411294,
+        "Inquiries": -0.03114904673899119,
+        "History length": -0.10051501988741358,
+        "No history": 0.0,
+        "Unscored file": 0.003197342390026094,
+        "Active share": -0.006157801061827016,
+        "Overdue share": -0.016199302097081026,
+        "Disbursed / cost": -0.014919073641111143,
+        "Balance / loan": 0.017035263584241386
+      },
+      "scope": "Fictional scenarios only. No lending decisions."
+    }
+  },
+  "First loan": {
+    "inputs": {
+      "amount": 56000,
+      "cost": 70000,
+      "ltv": 82.0,
+      "bureau": 0,
+      "accounts": 0,
+      "active": 0,
+      "overdue": 0,
+      "balance": 0,
+      "emi": 0,
+      "recent": 0,
+      "late": 0,
+      "inquiries": 0,
+      "months": 0
+    },
+    "output": {
+      "model": "LightGBM",
+      "first_emi_miss_probability": 0.24987642416832134,
+      "demo_score": 713,
+      "threshold_pct": 25,
+      "queue": "Standard",
+      "base_log_odds": -1.5509806452376145,
+      "shap_log_odds": {
+        "Amount disbursed": 0.1103293454502727,
+        "Vehicle cost": -0.003176162877790655,
+        "Reported LTV": 0.11348286235089076,
+        "Bureau score": 0.1297484408734802,
+        "Primary accounts": 0.03584524375536033,
+        "Active accounts": 0.023643791802578872,
+        "Overdue accounts": -0.0010394877055083707,
+        "Balance": 0.025866101937001004,
+        "Existing EMI": -0.02108975791365077,
+        "New accounts": 0.014339276446022274,
+        "Recent delinquencies": -0.024502152285441146,
+        "Inquiries": -0.017043646991912943,
+        "History length": 0.04869180471312062,
+        "No history": 0.0,
+        "Unscored file": 0.005972480573660848,
+        "Active share": -0.0007148720377884737,
+        "Overdue share": -0.02254885645284634,
+        "Disbursed / cost": 0.020525548694171405,
+        "Balance / loan": 0.013379216500154311
+      },
+      "scope": "Fictional scenarios only. No lending decisions."
+    }
+  },
+  "Recent arrears": {
+    "inputs": {
+      "amount": 73500,
+      "cost": 84000,
+      "ltv": 89.0,
+      "bureau": 510,
+      "accounts": 5,
+      "active": 4,
+      "overdue": 2,
+      "balance": 90000,
+      "emi": 6200,
+      "recent": 2,
+      "late": 2,
+      "inquiries": 4,
+      "months": 26
+    },
+    "output": {
+      "model": "LightGBM",
+      "first_emi_miss_probability": 0.3914185269677065,
+      "demo_score": 635,
+      "threshold_pct": 25,
+      "queue": "Review",
+      "base_log_odds": -1.5509806452376145,
+      "shap_log_odds": {
+        "Amount disbursed": 0.049267142491738344,
+        "Vehicle cost": -0.049123329011233986,
+        "Reported LTV": 0.20780889753863094,
+        "Bureau score": 0.1467324898255404,
+        "Primary accounts": -0.0071296368584840885,
+        "Active accounts": -0.02029876451917106,
+        "Overdue accounts": 0.015842779683911,
+        "Balance": -0.044470936304826215,
+        "Existing EMI": 0.031086447657576708,
+        "New accounts": -0.030253192159783497,
+        "Recent delinquencies": 0.19259513037976642,
+        "Inquiries": 0.30447472745890114,
+        "History length": -0.0027681647971315253,
+        "No history": 0.0,
+        "Unscored file": -0.0002673170764431147,
+        "Active share": 0.002647300154548653,
+        "Overdue share": 0.26173074403938706,
+        "Disbursed / cost": 0.03648244589906893,
+        "Balance / loan": 0.015270474747225515
+      },
+      "scope": "Fictional scenarios only. No lending decisions."
+    }
+  }
+}

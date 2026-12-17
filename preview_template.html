@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First EMI | Vehicle loan risk</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f5fa;color:#142c4b;margin:0;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:26px}header{background:#112945;color:white;padding:28px 34px;border-radius:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:clamp(27px,4vw,42px);letter-spacing:-1.6px}header small{color:#75e4c9;letter-spacing:2px;font-weight:bold}header p{color:#c7d6eb}section,article,aside{border-radius:16px;background:white;padding:22px;border:1px solid #dce5ef}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.stats{grid-template-columns:repeat(4,1fr)}
+h2{font-size:19px;margin-bottom:5px;letter-spacing:-.4px}article strong{display:block;font-size:29px;letter-spacing:-1px}article:first-child strong{color:#087567}
+select{padding:9px 14px;border-radius:9px;background:#f2f6ff;color:#143969;border:1px solid #b5cbe6;font:inherit;cursor:pointer}
+.row{display:grid;grid-template-columns:90px 1fr 55px;gap:12px;align-items:center;margin-top:13px;font-size:14px}
+.track{height:14px;background:#edf2f8;border-radius:5px;overflow:hidden}.fill{background:#355ddb;height:100%;border-radius:5px}
+#bureau .fill{background:#07877b}.muted,footer{font-size:13px;color:#526982}input{width:100%;accent-color:#345ce1;cursor:pointer}
+.head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}output{font-weight:bold;color:#315bcb;font-size:30px}
+aside{background:#e2f4f0;border:none;color:#0a5856;margin:16px 0}b{font-variant-numeric:tabular-nums}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}main{padding:10px}article{padding:14px}header{gap:15px;padding:20px}.row{grid-template-columns:80px 1fr 50px}}
+</style>
+<main>
+<header><div><small>FIRST EMI &nbsp; / &nbsp; INDIA 2018</small><h1>Vehicle loan performance</h1><p>Which loans missed their first instalment on the due date?</p></div>
+<label>Portfolio period &nbsp; <select id="period"><option value="">All months</option><option value="2018-08">August</option><option value="2018-09">September</option><option value="2018-10">October</option></select></label></header>
+<div class="grid stats" id="summary"></div>
+<div class="grid">
+<section><h2>Miss rate by loan-to-value</h2><div class="muted">Reported LTV bands · bars scaled to 40%</div><div id="ltv"></div></section>
+<section><h2>Miss rate by bureau score</h2><div class="muted">Unscored borrowers shown separately · scale to 40%</div><div id="bureau"></div></section>
+</div>
+<section>
+<div class="head"><h2>Review simulator &nbsp; / &nbsp; October test set</h2><select aria-label="Model" id="model"></select></div>
+<p class="muted">Fixed test set of 98,364 loans. Move the cutoff to see the trade-off between workload and missed cases.</p>
+<div class="grid"><div><div class="head"><b>Send to review at or above</b><output id="cut"></output></div><input id="threshold" type="range" min="5" max="60" value="25" aria-label="Review threshold"><div class="head muted"><span>5% · more reviews</span><span>60% · fewer reviews</span></div></div>
+<div id="result"></div></div><p id="message"></p>
+</section>
+<aside><b>Why calibration matters.</b> LightGBM estimated 18.94% average risk after sigmoid calibration, below October’s 23.51% observed rate. The historical estimates are unsuitable for live underwriting.</aside>
+<footer>L&amp;T vehicle loan competition · Independent portfolio analysis · Figures use aggregate historical data. Open the Streamlit app for individual SHAP explanations, audit tables and model validation.</footer>
+</main>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id), fmt=x=>x.toLocaleString("en-IN"), pct=x=>(100*x).toFixed(1)+"%";
+function row(label,p,scale=1,color=""){
+ return '<div class="row"><span>'+label+'</span><div class="track"><div class="fill" style="width:'+Math.min(100,100*p/scale)+'%;'+(color?'background:'+color:'')+'"></div></div><b>'+pct(p)+'</b></div>'
+}
+function portfolio(){
+ const d=data.portfolio.filter(x=>!el("period").value||x.period===el("period").value);
+ const sum=(rows,k)=>rows.reduce((a,x)=>a+x[k],0);
+ const n=sum(d,"loans"), misses=sum(d,"misses");
+ el("summary").innerHTML=[["Miss rate",(100*misses/n).toFixed(2)+"%"],["Loans",fmt(n)],["First EMI misses",fmt(misses)],["Mean disbursed","₹"+fmt(Math.round(sum(d,"principal")/n))]].map(([k,v])=>'<article>'+k+'<strong>'+v+'</strong></article>').join("");
+ for(const [id,key,order] of [["ltv","tier",["<60%","60–69%","70–79%","80–89%","90%+"]],["bureau","bureau",["No history","Unscored","300–599","600–749","750+"]]]){
+  el(id).innerHTML=order.map(k=>{const s=d.filter(x=>x[key]===k);return row(k,sum(s,"misses")/sum(s,"loans"),.4)}).join("");
+ }
+}
+function policy(){
+ const t=+el("threshold").value,m=el("model").value;
+ const s=data.thresholds.find(x=>x.model===m && x.threshold===t);
+ el("cut").textContent=t+"%";
+ el("result").innerHTML=row("Reviewed",s.flagged)+row("Recall",s.recall,1,"#07877b")+row("False alerts",s.fpr,1,"#cf6046");
+ el("message").textContent=fmt(s.tp+s.fp)+" loans enter review. The model catches "+fmt(s.tp)+" of 23,130 missed payments and flags "+fmt(s.fp)+" on-time loans. False alert rate uses all on-time loans as its denominator.";
+}
+for(const m of new Set(data.thresholds.map(x=>x.model)))el("model").add(new Option(m,m));
+el("model").value=data.default;el("period").onchange=portfolio;el("model").onchange=policy;el("threshold").oninput=policy;
+portfolio();policy();
+</script>
+</html>

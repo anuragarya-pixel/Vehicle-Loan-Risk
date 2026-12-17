@@ -1,0 +1,77 @@
+model,feature,mean_abs_shap
+Logistic,Amount disbursed,0.321698347
+Logistic,Vehicle cost,0.315068909
+Logistic,Reported LTV,0.503272062
+Logistic,Bureau score,0.0868747405
+Logistic,Primary accounts,0.0423430382
+Logistic,Active accounts,0.162504978
+Logistic,Overdue accounts,0.0112625208
+Logistic,Balance,0.038590833
+Logistic,Existing EMI,0.0813426008
+Logistic,New accounts,0.0027302183
+Logistic,Recent delinquencies,0.0503673941
+Logistic,Inquiries,0.0642054969
+Logistic,History length,0.0948444124
+Logistic,No history,0.0446795898
+Logistic,Unscored file,0.00507486602
+Logistic,Active share,0.0799597934
+Logistic,Overdue share,0.0181631589
+Logistic,Disbursed / cost,0.0582920506
+Logistic,Balance / loan,0.0909011808
+XGBoost,Amount disbursed,0.107052432
+XGBoost,Vehicle cost,0.0360608442
+XGBoost,Reported LTV,0.16631695
+XGBoost,Bureau score,0.163599588
+XGBoost,Primary accounts,0.0452396238
+XGBoost,Active accounts,0.0357114425
+XGBoost,Overdue accounts,0.00382872412
+XGBoost,Balance,0.0447352262
+XGBoost,Existing EMI,0.0446651049
+XGBoost,New accounts,0.0236898418
+XGBoost,Recent delinquencies,0.0357510778
+XGBoost,Inquiries,0.0383395174
+XGBoost,History length,0.0557730858
+XGBoost,No history,0
+XGBoost,Unscored file,0.00965395828
+XGBoost,Active share,0.0160816431
+XGBoost,Overdue share,0.0313242171
+XGBoost,Disbursed / cost,0.0351550633
+XGBoost,Balance / loan,0.0186574263
+LightGBM,Amount disbursed,0.112296078
+LightGBM,Vehicle cost,0.0241790523
+LightGBM,Reported LTV,0.159044091
+LightGBM,Bureau score,0.183886129
+LightGBM,Primary accounts,0.043096721
+LightGBM,Active accounts,0.0336626041
+LightGBM,Overdue accounts,0.00230112121
+LightGBM,Balance,0.045560173
+LightGBM,Existing EMI,0.0380274498
+LightGBM,New accounts,0.02290206
+LightGBM,Recent delinquencies,0.0360795133
+LightGBM,Inquiries,0.0411760761
+LightGBM,History length,0.0644225373
+LightGBM,No history,0
+LightGBM,Unscored file,0.00745442719
+LightGBM,Active share,0.00855791276
+LightGBM,Overdue share,0.0345092655
+LightGBM,Disbursed / cost,0.0235177464
+LightGBM,Balance / loan,0.0232409049
+CatBoost,Amount disbursed,0.119781827
+CatBoost,Vehicle cost,0.0259619928
+CatBoost,Reported LTV,0.131825302
+CatBoost,Bureau score,0.151730439
+CatBoost,Primary accounts,0.0610007164
+CatBoost,Active accounts,0.0308349291
+CatBoost,Overdue accounts,0.00251756373
+CatBoost,Balance,0.04176198
+CatBoost,Existing EMI,0.047194964
+CatBoost,New accounts,0.0173939209
+CatBoost,Recent delinquencies,0.0364660455
+CatBoost,Inquiries,0.0447792446
+CatBoost,History length,0.0653577672
+CatBoost,No history,0
+CatBoost,Unscored file,0.00956706392
+CatBoost,Active share,0.0195705364
+CatBoost,Overdue share,0.0459979261
+CatBoost,Disbursed / cost,0.0465598157
+CatBoost,Balance / loan,0.0334950832
